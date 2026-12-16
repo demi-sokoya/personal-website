@@ -1,5 +1,5 @@
+import Image from "next/image";
 import type { Project } from "@/data";
-import { Box, Image, Link } from "@chakra-ui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
@@ -12,124 +12,73 @@ interface ProjectEntryProps {
 	flip?: boolean;
 }
 
-const ledgerRow = {
-	display: "grid",
-	gridTemplateColumns: "7.5rem 1fr",
-	gap: "1rem",
-	paddingY: "0.75rem",
-	borderTop: "1px solid var(--rule-on-indigo)",
-	fontSize: "1rem",
-} as const;
-
-const entryLink = {
-	display: "inline-flex",
-	alignItems: "center",
-	gap: "0.5rem",
-	color: "var(--on-indigo)",
-	fontWeight: 700,
-	textDecoration: "underline",
-	textDecorationThickness: "1px",
-	_hover: { textDecorationThickness: "3px" },
-} as const;
+const ledgerRow = "grid grid-cols-[7.5rem_1fr] gap-4 border-t border-rule py-3";
+const entryLink =
+	"inline-flex items-center gap-2 font-bold text-fg underline decoration-1 hover:decoration-[3px]";
 
 const yearOf = (tag: string) => tag.match(/\d{4}/)?.[0] ?? tag;
 const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 const ProjectEntry = ({ project, lead = false, flip = false }: ProjectEntryProps) => {
-	const plateCols = lead ? { lg: "1 / 8" } : flip ? { lg: "7 / 13" } : { lg: "1 / 7" };
-	const textCols = lead ? { lg: "8 / 13" } : flip ? { lg: "1 / 6" } : { lg: "8 / 13" };
+	const plateCols = lead ? "lg:col-[1/8]" : flip ? "lg:col-[7/13]" : "lg:col-[1/7]";
+	const textCols = lead ? "lg:col-[8/13]" : flip ? "lg:col-[1/6]" : "lg:col-[8/13]";
 
 	return (
-		<Box
-			as="article"
-			display="grid"
-			gridTemplateColumns={{ base: "1fr", lg: "repeat(12, 1fr)" }}
-			columnGap="2rem"
-			rowGap="2rem"
-			alignItems="center">
+		<article className="grid items-center gap-x-8 gap-y-8 lg:grid-cols-12">
 			{/* The screenshot is shown whole, on a strip of undyed cloth, named beneath */}
-			<Box
-				as="figure"
-				gridColumn={plateCols}
-				gridRow={{ lg: 1 }}
-				background="var(--cloth)"
-				color="var(--ink-2)"
-				padding={{ base: "0.625rem", md: "1rem" }}
-				paddingBottom={{ base: "0.75rem", md: "0.875rem" }}>
+			<figure
+				className={`${plateCols} border border-plate-edge bg-plate p-2.5 pb-3 text-[#3d4a7a] md:p-4 md:pb-3.5 lg:row-start-1`}>
 				<Image
 					src={project.imageSrc}
 					alt={`Screenshot of ${project.title}`}
-					width="100%"
-					height="auto"
-					display="block"
-					loading="lazy"
+					sizes="(min-width: 1024px) 58vw, 100vw"
+					className="block h-auto w-full"
 				/>
-				<Box
-					as="figcaption"
-					marginTop={{ base: "0.75rem", md: "0.875rem" }}
-					fontSize="1rem"
-					wordBreak="break-word">
+				<figcaption className="mt-3 text-base break-words md:mt-3.5">
 					{hostOf(project.live)}
-				</Box>
-			</Box>
+				</figcaption>
+			</figure>
 
-			<Box gridColumn={textCols} gridRow={{ lg: 1 }}>
-				<Box
-					as="h3"
-					fontSize={lead ? "clamp(2rem, 1.4rem + 2vw, 2.75rem)" : "clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem)"}
-					fontWeight={760}
-					letterSpacing="-0.025em"
-					lineHeight={1.05}
-					marginBottom="1rem">
+			<div className={`${textCols} lg:row-start-1`}>
+				<h3
+					className={`mb-4 font-[760] leading-[1.05] tracking-[-0.025em] ${
+						lead
+							? "text-[clamp(2rem,1.4rem_+_2vw,2.75rem)]"
+							: "text-[clamp(1.75rem,1.3rem_+_1.4vw,2.25rem)]"
+					}`}>
 					{project.title}
-				</Box>
-				<Box
-					as="p"
-					fontSize="1.0625rem"
-					color="var(--on-indigo-2)"
-					lineHeight={1.6}
-					marginBottom="1.75rem"
-					maxWidth="34rem">
+				</h3>
+				<p className="mb-7 max-w-136 text-[1.0625rem] leading-[1.6] text-fg-2">
 					{project.desc}
-				</Box>
+				</p>
 
-				<Box as="dl" borderBottom="1px solid var(--rule-on-indigo)">
-					<Box {...ledgerRow}>
-						<Box as="dt" color="var(--on-indigo-2)">
-							Year
-						</Box>
-						<Box as="dd">{yearOf(project.tag)}</Box>
-					</Box>
-					<Box {...ledgerRow}>
-						<Box as="dt" color="var(--on-indigo-2)">
-							Built with
-						</Box>
-						<Box as="dd">{project.stack.join(", ")}</Box>
-					</Box>
-					<Box {...ledgerRow}>
-						<Box as="dt" color="var(--on-indigo-2)">
-							See it
-						</Box>
-						<Box as="dd" display="flex" flexWrap="wrap" columnGap="1.5rem" rowGap="0.5rem">
-							<Link href={project.live} target="_blank" rel="noreferrer" {...entryLink}>
+				<dl className="border-b border-rule">
+					<div className={ledgerRow}>
+						<dt className="text-fg-2">Year</dt>
+						<dd>{yearOf(project.tag)}</dd>
+					</div>
+					<div className={ledgerRow}>
+						<dt className="text-fg-2">Built with</dt>
+						<dd>{project.stack.join(", ")}</dd>
+					</div>
+					<div className={ledgerRow}>
+						<dt className="text-fg-2">See it</dt>
+						<dd className="flex flex-wrap gap-x-6 gap-y-2">
+							<a href={project.live} target="_blank" rel="noreferrer" className={entryLink}>
 								Live site
 								<FontAwesomeIcon icon={faArrowUpRightFromSquare} size="xs" />
-								<Box as="span" srOnly>
-									(opens in a new tab)
-								</Box>
-							</Link>
-							<Link href={project.repo} target="_blank" rel="noreferrer" {...entryLink}>
+								<span className="sr-only">(opens in a new tab)</span>
+							</a>
+							<a href={project.repo} target="_blank" rel="noreferrer" className={entryLink}>
 								<FontAwesomeIcon icon={faGithub} />
 								Source
-								<Box as="span" srOnly>
-									(opens in a new tab)
-								</Box>
-							</Link>
-						</Box>
-					</Box>
-				</Box>
-			</Box>
-		</Box>
+								<span className="sr-only">(opens in a new tab)</span>
+							</a>
+						</dd>
+					</div>
+				</dl>
+			</div>
+		</article>
 	);
 };
 

@@ -1,4 +1,3 @@
-import { Box, type BoxProps } from "@chakra-ui/react";
 import { useId } from "react";
 import { wobblyCurve, wobblyLine } from "./resist";
 
@@ -85,7 +84,8 @@ const dots: Array<[number, number, number]> = [
 	[28, 28, 2.2],
 ];
 
-interface AdirePatternProps extends BoxProps {
+interface AdirePatternProps {
+	className?: string;
 	/** Tiles per side; the brief is 8 */
 	size?: number;
 	/** Override the number of tiles across (defaults to size) */
@@ -101,7 +101,7 @@ const AdirePattern = ({
 	columns = size,
 	rows = size,
 	showSeams = false,
-	...boxProps
+	className,
 }: AdirePatternProps) => {
 	// Unique ids so more than one pattern can sit on a page
 	const uid = useId().replace(/:/g, "");
@@ -129,7 +129,7 @@ const AdirePattern = ({
 	}
 
 	return (
-		<Box {...boxProps}>
+		<div className={className}>
 			<svg
 				viewBox={`0 0 ${width} ${height}`}
 				width="100%"
@@ -143,14 +143,14 @@ const AdirePattern = ({
 					<g id={tileId} clipPath={`url(#${clipId})`}>
 						<g
 							fill="none"
-							stroke="var(--cloth)"
+							stroke="var(--pattern-line)"
 							strokeLinecap="round"
 							strokeLinejoin="round">
 							{strokes.map((s, i) => (
 								<path key={i} d={s.d} strokeWidth={s.w} />
 							))}
 						</g>
-						<g fill="var(--cloth)">
+						<g fill="var(--pattern-line)">
 							{fills.map((d, i) => (
 								<path key={i} d={d} />
 							))}
@@ -161,7 +161,7 @@ const AdirePattern = ({
 					</g>
 				</defs>
 
-				<rect x="0" y="0" width={width} height={height} fill="var(--indigo-800)" />
+				<rect x="0" y="0" width={width} height={height} fill="var(--pattern-bg)" />
 				{cells}
 
 				{showSeams && (
@@ -175,7 +175,7 @@ const AdirePattern = ({
 					</g>
 				)}
 			</svg>
-		</Box>
+		</div>
 	);
 };
 

@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import weatherly from "@/images/weatherly.png";
 import littleLemon from "@/images/little-lemon.png";
 
@@ -8,7 +9,7 @@ export interface Project {
 	title: string;
 	desc: string;
 	stack: string[];
-	imageSrc: string;
+	imageSrc: StaticImageData;
 	live: string;
 	repo: string;
 }

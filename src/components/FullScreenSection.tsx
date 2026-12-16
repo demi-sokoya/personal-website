@@ -1,34 +1,32 @@
-import { Box, type BoxProps } from "@chakra-ui/react";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
-interface FullScreenSectionProps extends BoxProps {
+interface FullScreenSectionProps extends ComponentProps<"div"> {
 	children: ReactNode;
-	/** Which ground the section sits on: indigo dye or undyed cloth */
-	field?: "indigo" | "cloth";
+	/** Which ground the section sits on: the page ground, or the second field */
+	field?: "ground" | "alt";
 }
 
 /** A full-bleed band holding a centred page column. */
 const FullScreenSection = ({
 	children,
-	field = "indigo",
+	field = "ground",
 	id,
-	...boxProps
+	className = "",
+	...rest
 }: FullScreenSectionProps) => (
-	<Box
-		as="section"
+	<section
 		id={id}
-		className={field === "cloth" ? "on-cloth" : undefined}
-		background={field === "cloth" ? "var(--cloth)" : "var(--indigo-900)"}
-		color={field === "cloth" ? "var(--ink)" : "var(--on-indigo)"}>
-		<Box
-			maxWidth="var(--page-max)"
-			marginX="auto"
-			paddingX="var(--gutter)"
-			paddingY="var(--section-y)"
-			{...boxProps}>
+		className={
+			field === "alt"
+				? "on-alt bg-alt-ground text-alt-fg"
+				: "bg-ground text-fg"
+		}>
+		<div
+			className={`mx-auto max-w-(--page-max) px-(--gutter) py-(--section-y) ${className}`}
+			{...rest}>
 			{children}
-		</Box>
-	</Box>
+		</div>
+	</section>
 );
 
 export default FullScreenSection;

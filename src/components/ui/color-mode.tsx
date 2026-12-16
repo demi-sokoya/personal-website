@@ -1,108 +1,56 @@
-"use client"
+"use client";
 
-import type { IconButtonProps, SpanProps } from "@chakra-ui/react"
-import { ClientOnly, IconButton, Skeleton, Span } from "@chakra-ui/react"
-import { ThemeProvider, useTheme } from "next-themes"
-import type { ThemeProviderProps } from "next-themes"
-import * as React from "react"
-import { LuMoon, LuSun } from "react-icons/lu"
+import { useSyncExternalStore } from "react";
+import { ThemeProvider, useTheme, type ThemeProviderProps } from "next-themes";
+import { LuMoon, LuSun } from "react-icons/lu";
 
-export interface ColorModeProviderProps extends ThemeProviderProps {}
+/*
+ * The same shape as Chakra UI's color-mode snippet (next-themes underneath,
+ * a ColorModeButton on top), without Chakra: the site is dark as designed
+ * until the visitor chooses light, and the choice is remembered.
+ */
 
-export function ColorModeProvider(props: ColorModeProviderProps) {
-  return (
-    <ThemeProvider attribute="class" disableTransitionOnChange {...props} />
-  )
+export function ColorModeProvider(props: ThemeProviderProps) {
+	return (
+		<ThemeProvider
+			attribute="class"
+			defaultTheme="dark"
+			enableSystem={false}
+			disableTransitionOnChange
+			{...props}
+		/>
+	);
 }
 
-export type ColorMode = "light" | "dark"
+export type ColorMode = "light" | "dark";
 
-export interface UseColorModeReturn {
-  colorMode: ColorMode
-  setColorMode: (colorMode: ColorMode) => void
-  toggleColorMode: () => void
+export function useColorMode() {
+	const { resolvedTheme, setTheme } = useTheme();
+	const colorMode = resolvedTheme as ColorMode | undefined;
+	return {
+		colorMode,
+		setColorMode: setTheme,
+		toggleColorMode: () => setTheme(resolvedTheme === "dark" ? "light" : "dark"),
+	};
 }
 
-export function useColorMode(): UseColorModeReturn {
-  const { resolvedTheme, setTheme, forcedTheme } = useTheme()
-  const colorMode = forcedTheme || resolvedTheme
-  const toggleColorMode = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark")
-  }
-  return {
-    colorMode: colorMode as ColorMode,
-    setColorMode: setTheme,
-    toggleColorMode,
-  }
+const subscribe = () => () => {};
+
+export function ColorModeButton({ className = "" }: { className?: string }) {
+	const { colorMode, toggleColorMode } = useColorMode();
+	// The saved mode is only known in the browser; hold the icon until then
+	const mounted = useSyncExternalStore(subscribe, () => true, () => false);
+	const size = "h-11 w-11";
+
+	if (!mounted) return <span aria-hidden="true" className={`${size} ${className}`} />;
+
+	return (
+		<button
+			type="button"
+			onClick={toggleColorMode}
+			aria-label={`Switch to ${colorMode === "dark" ? "light" : "dark"} mode`}
+			className={`${size} inline-flex cursor-pointer items-center justify-center text-fg transition-colors duration-200 ease-out hover:bg-fg/10 [&_svg]:h-5 [&_svg]:w-5 ${className}`}>
+			{colorMode === "dark" ? <LuMoon /> : <LuSun />}
+		</button>
+	);
 }
-
-export function useColorModeValue<T>(light: T, dark: T) {
-  const { colorMode } = useColorMode()
-  return colorMode === "dark" ? dark : light
-}
-
-export function ColorModeIcon() {
-  const { colorMode } = useColorMode()
-  return colorMode === "dark" ? <LuMoon /> : <LuSun />
-}
-
-interface ColorModeButtonProps extends Omit<IconButtonProps, "aria-label"> {}
-
-export const ColorModeButton = React.forwardRef<
-  HTMLButtonElement,
-  ColorModeButtonProps
->(function ColorModeButton(props, ref) {
-  const { toggleColorMode } = useColorMode()
-  return (
-    <ClientOnly fallback={<Skeleton boxSize="9" />}>
-      <IconButton
-        onClick={toggleColorMode}
-        variant="ghost"
-        aria-label="Toggle color mode"
-        size="sm"
-        ref={ref}
-        {...props}
-        css={{
-          _icon: {
-            width: "5",
-            height: "5",
-          },
-        }}
-      >
-        <ColorModeIcon />
-      </IconButton>
-    </ClientOnly>
-  )
-})
-
-export const LightMode = React.forwardRef<HTMLSpanElement, SpanProps>(
-  function LightMode(props, ref) {
-    return (
-      <Span
-        color="fg"
-        display="contents"
-        className="chakra-theme light"
-        colorPalette="gray"
-        colorScheme="light"
-        ref={ref}
-        {...props}
-      />
-    )
-  },
-)
-
-export const DarkMode = React.forwardRef<HTMLSpanElement, SpanProps>(
-  function DarkMode(props, ref) {
-    return (
-      <Span
-        color="fg"
-        display="contents"
-        className="chakra-theme dark"
-        colorPalette="gray"
-        colorScheme="dark"
-        ref={ref}
-        {...props}
-      />
-    )
-  },
-)

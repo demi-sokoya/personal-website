@@ -1,6 +1,5 @@
-﻿import { projects, type GhostCard, type Project } from "@/data";
+import { projects, type GhostCard, type Project } from "@/data";
 import FullScreenSection from "../FullScreenSection";
-import { Box } from "@chakra-ui/react";
 import ProjectEntry from "./ProjectEntry";
 import { sectionHeading } from "@/components/styles";
 
@@ -16,45 +15,30 @@ const regular = projects.filter(
 );
 const ghosts = projects.filter(isGhostCard);
 
-const ProjectsSection = () => {
-	return (
-		<FullScreenSection id="work" paddingTop={{ base: "3rem", md: "4rem" }}>
-			<Box
-				display="flex"
-				flexWrap="wrap"
-				alignItems="baseline"
-				justifyContent="space-between"
-				gap="1rem"
-				paddingTop="2rem"
-				borderTop="1px solid var(--rule-on-indigo)"
-				marginBottom={{ base: "3rem", md: "4.5rem" }}>
-				<Box {...sectionHeading}>Selected work</Box>
-				<Box as="p" color="var(--on-indigo-2)" fontSize="1.0625rem">
-					Each one designed and built by me.
-				</Box>
-			</Box>
+const ProjectsSection = () => (
+	<FullScreenSection id="work" className="!pt-12 md:!pt-16">
+		<div className="mb-12 flex flex-wrap items-baseline justify-between gap-4 border-t border-rule pt-8 md:mb-18">
+			<h2 className={sectionHeading}>Selected work</h2>
+			<p className="text-[1.0625rem] text-fg-2">
+				Each one designed and built by me.
+			</p>
+		</div>
 
-			<Box display="flex" flexDirection="column" gap={{ base: "4.5rem", md: "7rem" }}>
-				{featured && <ProjectEntry project={featured} lead />}
-				{regular.map((p, i) => (
-					<ProjectEntry key={p.id} project={p} flip={i % 2 === 0} />
-				))}
-			</Box>
-
-			{ghosts.map((g, i) => (
-				<Box
-					key={`ghost-${i}`}
-					marginTop={{ base: "4.5rem", md: "6rem" }}
-					paddingY="1.25rem"
-					borderTop="1px dashed var(--rule-on-indigo)"
-					borderBottom="1px dashed var(--rule-on-indigo)"
-					color="var(--on-indigo-2)"
-					fontSize="1.0625rem">
-					Next project: {g.label.toLowerCase()}.
-				</Box>
+		<div className="flex flex-col gap-18 md:gap-28">
+			{featured && <ProjectEntry project={featured} lead />}
+			{regular.map((p, i) => (
+				<ProjectEntry key={p.id} project={p} flip={i % 2 === 0} />
 			))}
-		</FullScreenSection>
-	);
-};
+		</div>
+
+		{ghosts.map((g, i) => (
+			<div
+				key={`ghost-${i}`}
+				className="mt-18 border-y border-dashed border-rule py-5 text-[1.0625rem] text-fg-2 md:mt-24">
+				Next project: {g.label.toLowerCase()}.
+			</div>
+		))}
+	</FullScreenSection>
+);
 
 export default ProjectsSection;

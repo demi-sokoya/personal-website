@@ -1,10 +1,9 @@
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import FullScreenSection from "./FullScreenSection";
 import { primaryButton } from "./styles";
-import { Box, Link } from "@chakra-ui/react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 interface ContactLink {
 	label: string;
@@ -16,12 +15,7 @@ interface ContactLink {
 const EMAIL = "hello@demisokoya.dev";
 
 const contactLinks: ContactLink[] = [
-	{
-		label: "Email",
-		value: EMAIL,
-		href: `mailto:${EMAIL}`,
-		icon: faEnvelope,
-	},
+	{ label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, icon: faEnvelope },
 	{
 		label: "GitHub",
 		value: "github.com/demi-sokoya",
@@ -36,74 +30,45 @@ const contactLinks: ContactLink[] = [
 	},
 ];
 
-const ContactSection = () => {
-	return (
-		<FullScreenSection
-			id="contact"
-			display="grid"
-			gridTemplateColumns={{ base: "1fr", lg: "repeat(12, 1fr)" }}
-			columnGap="2rem"
-			rowGap="3rem"
-			alignItems="end">
-			<Box gridColumn={{ lg: "1 / 8" }}>
-				<Box
-					as="h2"
-					fontSize="clamp(2.5rem, 1.5rem + 3.6vw, 4.5rem)"
-					fontWeight={780}
-					letterSpacing="-0.035em"
-					lineHeight={1}
-					marginBottom="1.5rem">
-					Let's make something good.
-				</Box>
-				<Box
-					as="p"
-					fontSize={{ base: "1.125rem", md: "1.25rem" }}
-					color="var(--on-indigo-2)"
-					lineHeight={1.55}
-					maxWidth="32rem"
-					marginBottom="2.5rem">
-					Open to full-time roles, freelance projects, and interesting
-					conversations.
-				</Box>
-				<Link href={`mailto:${EMAIL}`} {...primaryButton}>
-					<FontAwesomeIcon icon={faEnvelope} />
-					Email me
-				</Link>
-			</Box>
+const ContactSection = () => (
+	<FullScreenSection
+		id="contact"
+		className="grid items-end gap-x-8 gap-y-12 lg:grid-cols-12">
+		<div className="lg:col-[1/8]">
+			<h2 className="mb-6 text-[clamp(2.5rem,1.5rem_+_3.6vw,4.5rem)] font-[780] leading-none tracking-[-0.035em]">
+				Let&apos;s make something good.
+			</h2>
+			<p className="mb-10 max-w-128 text-lg leading-[1.55] text-fg-2 md:text-xl">
+				Open to full-time roles, freelance projects, and interesting
+				conversations.
+			</p>
+			<a href={`mailto:${EMAIL}`} className={primaryButton}>
+				<FontAwesomeIcon icon={faEnvelope} />
+				Email me
+			</a>
+		</div>
 
-			<Box
-				as="ul"
-				gridColumn={{ lg: "8 / 13" }}
-				listStyleType="none"
-				borderBottom="1px solid var(--rule-on-indigo)">
-				{contactLinks.map((link) => (
-					<Box as="li" key={link.label} borderTop="1px solid var(--rule-on-indigo)">
-						<Link
+		<ul className="border-b border-rule lg:col-[8/13]">
+			{contactLinks.map((link) => {
+				const external = link.href.startsWith("http");
+				return (
+					<li key={link.label} className="border-t border-rule">
+						<a
 							href={link.href}
-							target={link.href.startsWith("http") ? "_blank" : undefined}
-							rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-							display="grid"
-							gridTemplateColumns="1.5rem 6rem 1fr"
-							alignItems="center"
-							gap="0.75rem"
-							paddingY="1rem"
-							color="var(--on-indigo)"
-							textDecoration="none"
-							className="contact-row"
-							_hover={{ textDecoration: "none" }}>
+							target={external ? "_blank" : undefined}
+							rel={external ? "noreferrer" : undefined}
+							className="contact-row grid grid-cols-[1.5rem_6rem_1fr] items-center gap-3 py-4 text-fg no-underline hover:no-underline">
 							<FontAwesomeIcon icon={link.icon} />
-							<Box as="span" color="var(--on-indigo-2)">
-								{link.label}
-							</Box>
-							<Box as="span" className="contact-value" fontWeight={700} textDecoration="underline" wordBreak="break-word">
+							<span className="text-fg-2">{link.label}</span>
+							<span className="contact-value font-bold underline wrap-break-word">
 								{link.value}
-							</Box>
-						</Link>
-					</Box>
-				))}
-			</Box>
-		</FullScreenSection>
-	);
-};
+							</span>
+						</a>
+					</li>
+				);
+			})}
+		</ul>
+	</FullScreenSection>
+);
 
 export default ContactSection;
