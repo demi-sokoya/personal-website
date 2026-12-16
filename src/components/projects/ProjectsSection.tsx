@@ -1,4 +1,6 @@
-﻿import { projects, type GhostCard, type Project } from "@/data";
+"use client";
+
+import { projects, type GhostCard, type Project } from "@/data";
 import FullScreenSection from "../FullScreenSection";
 import { Box } from "@chakra-ui/react";
 import ProjectEntry from "./ProjectEntry";
@@ -26,15 +28,20 @@ const ProjectsSection = () => {
 				justifyContent="space-between"
 				gap="1rem"
 				paddingTop="2rem"
-				borderTop="1px solid var(--rule-on-indigo)"
-				marginBottom={{ base: "3rem", md: "4.5rem" }}>
+				borderTop="1px solid {colors.border}"
+				marginBottom={{ base: "3rem", md: "4.5rem" }}
+			>
 				<Box {...sectionHeading}>Selected work</Box>
-				<Box as="p" color="var(--on-indigo-2)" fontSize="1.0625rem">
+				<Box as="p" color="fg.muted" fontSize="1.0625rem">
 					Each one designed and built by me.
 				</Box>
 			</Box>
 
-			<Box display="flex" flexDirection="column" gap={{ base: "4.5rem", md: "7rem" }}>
+			<Box
+				display="flex"
+				flexDirection="column"
+				gap={{ base: "4.5rem", md: "7rem" }}
+			>
 				{featured && <ProjectEntry project={featured} lead />}
 				{regular.map((p, i) => (
 					<ProjectEntry key={p.id} project={p} flip={i % 2 === 0} />
@@ -46,10 +53,11 @@ const ProjectsSection = () => {
 					key={`ghost-${i}`}
 					marginTop={{ base: "4.5rem", md: "6rem" }}
 					paddingY="1.25rem"
-					borderTop="1px dashed var(--rule-on-indigo)"
-					borderBottom="1px dashed var(--rule-on-indigo)"
-					color="var(--on-indigo-2)"
-					fontSize="1.0625rem">
+					borderTop="1px dashed {colors.border}"
+					borderBottom="1px dashed {colors.border}"
+					color="fg.muted"
+					fontSize="1.0625rem"
+				>
 					Next project: {g.label.toLowerCase()}.
 				</Box>
 			))}

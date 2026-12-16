@@ -1,12 +1,14 @@
+"use client";
+
 import { Box } from "@chakra-ui/react";
-import AdirePattern from "./components/AdirePattern";
-import ContactSection from "./components/ContactSection";
-import Footer from "./components/Footer";
-import Header from "./components/Header";
-import HeroSection from "./components/HeroSection";
-import PlaylistSection from "./components/PlaylistSection";
-import ProjectsSection from "./components/projects/ProjectsSection";
-import ResumeSection from "./components/ResumeSection";
+import AdirePattern from "@/components/AdirePattern";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import HeroSection from "@/components/HeroSection";
+import PlaylistSection from "@/components/PlaylistSection";
+import ProjectsSection from "@/components/projects/ProjectsSection";
+import ResumeSection from "@/components/ResumeSection";
 
 /**
  * A strip of the hero's mirrored adire field marking a seam between
@@ -16,25 +18,25 @@ import ResumeSection from "./components/ResumeSection";
  * count as the hero strip).
  */
 const PatternBand = () => (
-	<Box background="var(--indigo-900)">
-		<Box maxWidth="var(--page-max)" marginX="auto" paddingX="var(--gutter)">
+	<Box background="bg">
+		<Box maxWidth="page" marginX="auto" paddingX="gutter">
 			<AdirePattern
 				columns={20}
 				rows={2}
 				hideBelow="lg"
-				border="1px solid var(--rule-on-indigo)"
+				border="1px solid {colors.border}"
 			/>
 			<AdirePattern
 				columns={8}
 				rows={2}
 				hideFrom="lg"
-				border="1px solid var(--rule-on-indigo)"
+				border="1px solid {colors.border}"
 			/>
 		</Box>
 	</Box>
 );
 
-function App() {
+export default function Home() {
 	return (
 		<>
 			<a className="skip-link" href="#work">
@@ -55,5 +57,3 @@ function App() {
 		</>
 	);
 }
-
-export default App;

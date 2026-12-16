@@ -54,7 +54,10 @@ export function wobblyCurve(
 	const pts = points.map(([x, y], i) =>
 		i === 0 || i === points.length - 1
 			? ([x, y] as [number, number])
-			: ([x + (rand() - 0.5) * 2 * amp, y + (rand() - 0.5) * 2 * amp] as [number, number]),
+			: ([x + (rand() - 0.5) * 2 * amp, y + (rand() - 0.5) * 2 * amp] as [
+					number,
+					number,
+				]),
 	);
 	const P = [pts[0], ...pts, pts[pts.length - 1]];
 	let d = `M${r1(P[1][0])} ${r1(P[1][1])}`;

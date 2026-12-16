@@ -1,3 +1,5 @@
+"use client";
+
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
@@ -44,7 +46,8 @@ const ContactSection = () => {
 			gridTemplateColumns={{ base: "1fr", lg: "repeat(12, 1fr)" }}
 			columnGap="2rem"
 			rowGap="3rem"
-			alignItems="end">
+			alignItems="end"
+		>
 			<Box gridColumn={{ lg: "1 / 8" }}>
 				<Box
 					as="h2"
@@ -52,16 +55,18 @@ const ContactSection = () => {
 					fontWeight={780}
 					letterSpacing="-0.035em"
 					lineHeight={1}
-					marginBottom="1.5rem">
-					Let's make something good.
+					marginBottom="1.5rem"
+				>
+					Let&apos;s make something good.
 				</Box>
 				<Box
 					as="p"
 					fontSize={{ base: "1.125rem", md: "1.25rem" }}
-					color="var(--on-indigo-2)"
+					color="fg.muted"
 					lineHeight={1.55}
 					maxWidth="32rem"
-					marginBottom="2.5rem">
+					marginBottom="2.5rem"
+				>
 					Open to full-time roles, freelance projects, and interesting
 					conversations.
 				</Box>
@@ -75,9 +80,10 @@ const ContactSection = () => {
 				as="ul"
 				gridColumn={{ lg: "8 / 13" }}
 				listStyleType="none"
-				borderBottom="1px solid var(--rule-on-indigo)">
+				borderBottom="1px solid {colors.border}"
+			>
 				{contactLinks.map((link) => (
-					<Box as="li" key={link.label} borderTop="1px solid var(--rule-on-indigo)">
+					<Box as="li" key={link.label} borderTop="1px solid {colors.border}">
 						<Link
 							href={link.href}
 							target={link.href.startsWith("http") ? "_blank" : undefined}
@@ -87,15 +93,22 @@ const ContactSection = () => {
 							alignItems="center"
 							gap="0.75rem"
 							paddingY="1rem"
-							color="var(--on-indigo)"
+							color="fg"
 							textDecoration="none"
 							className="contact-row"
-							_hover={{ textDecoration: "none" }}>
+							_hover={{ textDecoration: "none" }}
+						>
 							<FontAwesomeIcon icon={link.icon} />
-							<Box as="span" color="var(--on-indigo-2)">
+							<Box as="span" color="fg.muted">
 								{link.label}
 							</Box>
-							<Box as="span" className="contact-value" fontWeight={700} textDecoration="underline" wordBreak="break-word">
+							<Box
+								as="span"
+								className="contact-value"
+								fontWeight={700}
+								textDecoration="underline"
+								wordBreak="break-word"
+							>
 								{link.value}
 							</Box>
 						</Link>

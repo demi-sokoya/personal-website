@@ -1,3 +1,5 @@
+"use client";
+
 import { Box } from "@chakra-ui/react";
 import AdirePattern from "@/components/AdirePattern";
 
@@ -14,24 +16,27 @@ const OgCard = () => (
 		height="630px"
 		overflow="hidden"
 		position="relative"
-		background="var(--indigo-900)"
-		color="var(--on-indigo)"
-		display="flex">
+		background="bg"
+		color="fg"
+		display="flex"
+	>
 		<Box
 			flex={1}
 			paddingLeft="80px"
 			paddingRight="64px"
 			display="flex"
 			flexDirection="column"
-			justifyContent="center">
+			justifyContent="center"
+		>
 			<Box
-				fontFamily="var(--display)"
+				fontFamily="display"
 				fontWeight={760}
 				fontSize="30px"
 				letterSpacing="-0.01em"
-				color="var(--on-indigo-2)"
+				color="fg.muted"
 				marginBottom="24px"
-				style={{ fontStretch: "112%" }}>
+				style={{ fontStretch: "112%" }}
+			>
 				Demi Sokoya
 			</Box>
 			<Box
@@ -40,14 +45,16 @@ const OgCard = () => (
 				fontWeight={780}
 				lineHeight={0.98}
 				letterSpacing="-0.035em"
-				marginBottom="32px">
+				marginBottom="32px"
+			>
 				I design interfaces, then build them myself.
 			</Box>
 			<Box
 				fontSize="28px"
 				lineHeight={1.35}
-				color="var(--on-indigo-2)"
-				style={{ textWrap: "balance" }}>
+				color="fg.muted"
+				style={{ textWrap: "balance" }}
+			>
 				Front-end developer and UX designer, based in Lagos.
 			</Box>
 		</Box>
@@ -58,7 +65,7 @@ const OgCard = () => (
 			height="630px"
 			width="472.5px"
 			flexShrink={0}
-			borderLeft="1px solid var(--rule-on-indigo)"
+			borderLeft="1px solid {colors.border}"
 		/>
 	</Box>
 );

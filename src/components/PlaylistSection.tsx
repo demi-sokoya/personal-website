@@ -1,17 +1,24 @@
-﻿import { Box } from "@chakra-ui/react";
+"use client";
+
+import { Box } from "@chakra-ui/react";
 import FullScreenSection from "@/components/FullScreenSection";
 import ResistRule from "@/components/ResistRule";
 
 const PlaylistSection = () => {
 	return (
-		<FullScreenSection id="playlist" field="cloth" paddingTop="0">
-			<ResistRule seed={11} tone="var(--indigo-700)" marginBottom="var(--section-y)" />
+		<FullScreenSection id="playlist" field="alt" paddingTop="0">
+			<ResistRule
+				seed={11}
+				tone="var(--chakra-colors-alt-accent)"
+				marginBottom="section"
+			/>
 			<Box
 				display="grid"
 				gridTemplateColumns={{ base: "1fr", lg: "repeat(12, 1fr)" }}
 				columnGap="2rem"
 				rowGap="2.5rem"
-				alignItems="center">
+				alignItems="center"
+			>
 				<Box gridColumn={{ lg: "1 / 6" }}>
 					<Box
 						as="h2"
@@ -19,17 +26,19 @@ const PlaylistSection = () => {
 						fontWeight={740}
 						letterSpacing="-0.025em"
 						lineHeight={1.1}
-						marginBottom="1rem">
+						marginBottom="1rem"
+					>
 						Currently listening
 					</Box>
 					<Box
 						as="p"
 						fontSize="1.125rem"
 						lineHeight={1.6}
-						color="var(--ink-2)"
-						maxWidth="28rem">
+						color="alt.muted"
+						maxWidth="28rem"
+					>
 						Somehow Florence + the Machine and Wizkid ended up in the same
-						playlist. It works. I don't question it.
+						playlist. It works. I don&apos;t question it.
 					</Box>
 				</Box>
 
@@ -42,7 +51,8 @@ const PlaylistSection = () => {
 						width="100%"
 						height="352"
 						allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-						loading="lazy"></iframe>
+						loading="lazy"
+					></iframe>
 				</Box>
 			</Box>
 		</FullScreenSection>

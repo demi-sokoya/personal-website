@@ -1,25 +1,29 @@
+"use client";
+
 import { Box, Link } from "@chakra-ui/react";
 
 const Footer = () => {
 	return (
-		<Box as="footer" background="var(--indigo-950)" color="var(--on-indigo-2)">
+		<Box as="footer" background="bg.deep" color="fg.muted">
 			<Box
-				maxWidth="var(--page-max)"
+				maxWidth="page"
 				marginX="auto"
-				paddingX="var(--gutter)"
+				paddingX="gutter"
 				paddingY="1.75rem"
 				display="flex"
 				flexWrap="wrap"
 				gap="1rem"
 				justifyContent="space-between"
 				alignItems="center"
-				fontSize="1rem">
+				fontSize="1rem"
+			>
 				<Box>© 2026 Demi Sokoya. Designed and built in Lagos.</Box>
 				<Link
 					href="#top"
-					color="var(--on-indigo-2)"
+					color="fg.muted"
 					textDecoration="underline"
-					_hover={{ color: "var(--on-indigo)" }}>
+					_hover={{ color: "fg" }}
+				>
 					Back to top
 				</Link>
 			</Box>

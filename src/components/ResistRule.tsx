@@ -1,3 +1,5 @@
+"use client";
+
 import { Box, type BoxProps } from "@chakra-ui/react";
 import { wobblyLine } from "./resist";
 
@@ -8,14 +10,19 @@ interface ResistRuleProps extends BoxProps {
 }
 
 /** A hand-painted dividing line, used where one section hands over to the next. */
-const ResistRule = ({ seed = 3, tone = "currentColor", ...boxProps }: ResistRuleProps) => (
+const ResistRule = ({
+	seed = 3,
+	tone = "currentColor",
+	...boxProps
+}: ResistRuleProps) => (
 	<Box aria-hidden="true" height="10px" {...boxProps}>
 		<svg
 			viewBox="0 0 1000 10"
 			preserveAspectRatio="none"
 			width="100%"
 			height="10"
-			style={{ display: "block", overflow: "visible" }}>
+			style={{ display: "block", overflow: "visible" }}
+		>
 			<path
 				d={wobblyLine(0, 5, 1000, 5, seed, 2.2)}
 				fill="none"

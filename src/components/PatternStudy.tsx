@@ -1,3 +1,5 @@
+"use client";
+
 import { Box } from "@chakra-ui/react";
 import AdirePattern from "@/components/AdirePattern";
 
@@ -5,15 +7,16 @@ import AdirePattern from "@/components/AdirePattern";
 const PatternStudy = () => (
 	<Box
 		as="main"
-		maxWidth="var(--page-max)"
+		maxWidth="page"
 		marginX="auto"
-		paddingX="var(--gutter)"
+		paddingX="gutter"
 		paddingY="4rem"
 		display="grid"
 		gridTemplateColumns={{ base: "1fr", lg: "repeat(12, 1fr)" }}
 		columnGap="3rem"
 		rowGap="3rem"
-		alignItems="start">
+		alignItems="start"
+	>
 		<Box gridColumn={{ lg: "1 / 5" }}>
 			<Box
 				as="h1"
@@ -21,14 +24,15 @@ const PatternStudy = () => (
 				fontWeight={760}
 				letterSpacing="-0.03em"
 				lineHeight={1}
-				marginBottom="1.25rem">
+				marginBottom="1.25rem"
+			>
 				One tile, mirrored
 			</Box>
-			<Box as="p" color="var(--on-indigo-2)" fontSize="1.0625rem" marginBottom="2.5rem">
-				Each tile is flipped left to right from its neighbour in the row and top to
-				bottom from its neighbour in the column. Shapes drawn against an edge close
-				up with their reflection, so quarter rings become rings and half leaves
-				become leaves.
+			<Box as="p" color="fg.muted" fontSize="1.0625rem" marginBottom="2.5rem">
+				Each tile is flipped left to right from its neighbour in the row and top
+				to bottom from its neighbour in the column. Shapes drawn against an edge
+				close up with their reflection, so quarter rings become rings and half
+				leaves become leaves.
 			</Box>
 
 			<Box as="h2" fontSize="1.25rem" fontWeight={720} marginBottom="0.75rem">

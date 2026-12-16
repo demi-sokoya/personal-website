@@ -1,31 +1,35 @@
+"use client";
+
 import { Box, type BoxProps } from "@chakra-ui/react";
 import type { ReactNode } from "react";
 
 interface FullScreenSectionProps extends BoxProps {
 	children: ReactNode;
-	/** Which ground the section sits on: indigo dye or undyed cloth */
-	field?: "indigo" | "cloth";
+	/** Which ground the section sits on: the page ground, or the second field */
+	field?: "ground" | "alt";
 }
 
 /** A full-bleed band holding a centred page column. */
 const FullScreenSection = ({
 	children,
-	field = "indigo",
+	field = "ground",
 	id,
 	...boxProps
 }: FullScreenSectionProps) => (
 	<Box
 		as="section"
 		id={id}
-		className={field === "cloth" ? "on-cloth" : undefined}
-		background={field === "cloth" ? "var(--cloth)" : "var(--indigo-900)"}
-		color={field === "cloth" ? "var(--ink)" : "var(--on-indigo)"}>
+		className={field === "alt" ? "on-alt" : undefined}
+		background={field === "alt" ? "alt.ground" : "bg"}
+		color={field === "alt" ? "alt.fg" : "fg"}
+	>
 		<Box
-			maxWidth="var(--page-max)"
+			maxWidth="page"
 			marginX="auto"
-			paddingX="var(--gutter)"
-			paddingY="var(--section-y)"
-			{...boxProps}>
+			paddingX="gutter"
+			paddingY="section"
+			{...boxProps}
+		>
 			{children}
 		</Box>
 	</Box>
